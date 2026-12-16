@@ -11,6 +11,7 @@ Practice sites: [saucedemo.com](https://www.saucedemo.com) and [the-internet.her
 | 3 | [WebElementCommandsTest](WebElementCommandsTest.java) | Element commands |
 | 4 | [WaitsTest](WaitsTest.java) | Waits |
 | 5 | [DropdownTest](DropdownTest.java) | Dropdowns |
+| 6 | [CheckboxTest](CheckboxTest.java) | Checkboxes |
 
 **Run one class:** `mvn clean test -Dtest=ClassName`
 **Run one method:** `mvn clean test -Dtest=ClassName#methodName`
@@ -171,6 +172,29 @@ WebElement finish = wait.until(ExpectedConditions.visibilityOfElementLocated(By.
 **Limit:** `Select` works only on real `<select>` tags. Custom dropdowns built from `<div>` or `<ul>` need a normal click on the dropdown, then a click on the option.
 
 **Tests in the file:** `selectOptions` (all three ways to choose) and `readOptions` (count and type).
+
+---
+
+## Topic 6 - Checkboxes (`CheckboxTest`)
+
+**What it is:** ticking and unticking checkboxes. Radio buttons use the same commands.
+
+| Command | What it does |
+|---|---|
+| `click()` | Toggles the checkbox (tick becomes untick, untick becomes tick) |
+| `isSelected()` | True if the box is ticked |
+| `findElements(...)` | Returns every checkbox as a list, so you can loop through them |
+
+**Safe pattern:** check the state first, then click only when needed.
+```java
+if (!box.isSelected()) {
+    box.click();
+}
+```
+
+**Tests in the file:** `tickAndUntick` (set two boxes to a known state) and `selectAll` (loop through all boxes).
+
+**Radio buttons:** same code. A radio can't be unticked by clicking it again. Click a different one instead.
 
 ---
 
