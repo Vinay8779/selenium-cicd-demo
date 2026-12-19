@@ -12,6 +12,7 @@ Practice sites: [saucedemo.com](https://www.saucedemo.com) and [the-internet.her
 | 4 | [WaitsTest](WaitsTest.java) | Waits |
 | 5 | [DropdownTest](DropdownTest.java) | Dropdowns |
 | 6 | [CheckboxTest](CheckboxTest.java) | Checkboxes |
+| 7 | [AlertsTest](AlertsTest.java) | JavaScript alerts |
 
 **Run one class:** `mvn clean test -Dtest=ClassName`
 **Run one method:** `mvn clean test -Dtest=ClassName#methodName`
@@ -195,6 +196,33 @@ if (!box.isSelected()) {
 **Tests in the file:** `tickAndUntick` (set two boxes to a known state) and `selectAll` (loop through all boxes).
 
 **Radio buttons:** same code. A radio can't be unticked by clicking it again. Click a different one instead.
+
+---
+
+## Topic 7 - JavaScript alerts (`AlertsTest`)
+
+**What it is:** browsers show three kinds of pop-up boxes. Selenium must switch to the alert before it can read or close it.
+
+| Type | What the user sees | What you do |
+|---|---|---|
+| Alert | Message with OK | `accept()` |
+| Confirm | Message with OK and Cancel | `accept()` for OK, `dismiss()` for Cancel |
+| Prompt | Message with a text box | `sendKeys("text")` then `accept()` |
+
+| Command | What it does |
+|---|---|
+| `switchTo().alert()` | Moves focus to the alert |
+| `getText()` | Reads the message |
+| `accept()` / `dismiss()` | Clicks OK / Cancel |
+| `sendKeys("text")` | Types into a prompt |
+| `ExpectedConditions.alertIsPresent()` | Waits until the alert appears |
+
+**Rules**
+- Wait for the alert first, or you get `NoAlertPresentException`.
+- While an alert is open, other Selenium commands fail until you accept or dismiss it.
+- HTML pop-ups (styled modal boxes) are normal elements, not alerts.
+
+**Tests in the file:** `simpleAlert`, `confirmAlertDismiss`, `promptAlert`.
 
 ---
 
