@@ -13,6 +13,7 @@ Practice sites: [saucedemo.com](https://www.saucedemo.com) and [the-internet.her
 | 5 | [DropdownTest](DropdownTest.java) | Dropdowns |
 | 6 | [CheckboxTest](CheckboxTest.java) | Checkboxes |
 | 7 | [AlertsTest](AlertsTest.java) | JavaScript alerts |
+| 8 | [WindowsAndTabsTest](WindowsAndTabsTest.java) | Windows and tabs |
 
 **Run one class:** `mvn clean test -Dtest=ClassName`
 **Run one method:** `mvn clean test -Dtest=ClassName#methodName`
@@ -225,5 +226,36 @@ if (!box.isSelected()) {
 **Tests in the file:** `simpleAlert`, `confirmAlertDismiss`, `promptAlert`.
 
 ---
+
+## Topic 8 - Windows and tabs (`WindowsAndTabsTest`)
+
+**What it is:** links can open a new window or tab. Selenium controls only one window at a time, so you must switch to the new one before using it.
+
+Every window has a unique ID called a **handle**.
+
+| Command | What it does |
+|---|---|
+| `getWindowHandle()` | ID of the current window |
+| `getWindowHandles()` | IDs of all open windows |
+| `switchTo().window(id)` | Moves Selenium to that window |
+| `close()` | Closes only the current window |
+| `quit()` | Closes all windows and ends the session |
+| `switchTo().newWindow(WindowType.TAB)` | Selenium 4: opens and switches to a new tab |
+
+**Pattern**
+1. Save the original handle.
+2. Click the link that opens the new window.
+3. Wait with `numberOfWindowsToBe(2)`.
+4. Loop through `getWindowHandles()` and switch to the one that is not the original.
+5. After `close()`, switch back to the original.
+
+**Common mistakes**
+- Not switching back after `close()` causes `NoSuchWindowException`.
+- Not waiting for the new window to open.
+
+**Tests in the file:** `switchToNewWindow` and `openNewTabSelenium4`.
+
+---
+
 
 *More topics are added here as each one is completed.*
